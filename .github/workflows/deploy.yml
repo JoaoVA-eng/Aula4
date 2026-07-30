@@ -1,0 +1,29 @@
+name: Praticas DevOps - Deploy PWA
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout - codigo
+        uses: actions/checkout@v4
+
+      - name: Valida a estrutura do PWA
+        run: |
+          echo "Iniciando validacao de arquivos obrigatorios para a aula ... "
+          test -f index.html && echo "index.html encontrado no sistema" || (echo "Erro: index.html esta ausente" && exit 1)
+          test -f manifest.json && echo "manifest.json encontrado no sistema" || (echo "Erro: manifest.json esta ausente" && exit 1)
+          test -f sw.js && echo "sw.js encontrado no sistema" || (echo "Erro: sw.js esta ausente" && exit 1)
+
+      - name: Deploy do projeto no GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: .
+          branch: gh-pages
